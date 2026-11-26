@@ -1,229 +1,263 @@
-// Mobile nav toggle
+"use strict";
+
 const header = document.querySelector(".site-header");
-const navToggle = document.getElementById("nav-toggle");
+const menu = document.getElementById("mobile-menu");
+const menuToggle = document.getElementById("menu-toggle");
+const desktop = window.matchMedia("(min-width: 1024px)");
 
-if (navToggle) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = header.classList.toggle("nav-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.querySelectorAll(".main-nav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      header.classList.remove("nav-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+function setMenu(open) {
+  menu.hidden = !open;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  if (open) menu.querySelector("a").focus();
 }
 
-// Cookie consent — GDPR/ePrivacy: no non-essential cookies/scripts run
-// before explicit, granular, freely given consent (reject is as easy as accept).
-const CONSENT_STORAGE_KEY = "webys_cookie_consent";
-const CONSENT_VERSION = 1;
+header.classList.add("interactive");
+menuToggle.hidden = false;
+setMenu(false);
+menuToggle.addEventListener("click", () => setMenu(menu.hidden));
+desktop.addEventListener("change", () => setMenu(false));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !menu.hidden) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!menu.hidden && !header.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!menu.hidden && !header.contains(event.target)) setMenu(false);
+});
 
-const cookieBanner = document.getElementById("cookie-banner");
-const cookieModalOverlay = document.getElementById("cookie-modal-overlay");
-const analyticsToggle = document.getElementById("consent-analytics");
-const marketingToggle = document.getElementById("consent-marketing");
+const heroAsk = document.getElementById("hero-ask");
+if (heroAsk) {
+  let scheduled = false;
+  const updateHeaderAction = () => {
+    scheduled = false;
+    if (!desktop.matches) {
+      header.classList.toggle("past-hero", heroAsk.getBoundingClientRect().bottom <= header.offsetHeight);
+    }
+  };
+  const scheduleUpdate = () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateHeaderAction);
+    }
+  };
+  updateHeaderAction();
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("pageshow", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+}
+
+// Keep the original storage key so a recent choice survives the redesign.
+const consentKey = "webys_cookie_consent";
+const consentBar = document.getElementById("consent");
+const settings = document.querySelectorAll("[data-settings]");
+let settingsOpener = null;
+
+function unexpired(choice) {
+  if (typeof choice?.analytics !== "boolean") return false;
+  const since = new Date(choice.timestamp);
+  const end = new Date(since);
+  end.setUTCFullYear(since.getUTCFullYear() + 1);
+  return since.getTime() <= Date.now() && Date.now() < end.getTime();
+}
 
 function readConsent() {
   try {
-    const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const stored = JSON.parse(localStorage.getItem(consentKey));
+    return unexpired(stored) ? stored : null;
   } catch {
     return null;
   }
 }
 
-function writeConsent(analytics, marketing) {
-  const consent = {
-    necessary: true,
-    analytics,
-    marketing,
-    version: CONSENT_VERSION,
-    timestamp: new Date().toISOString(),
-  };
-  localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consent));
-  // Any future analytics/marketing script should listen for this event
-  // instead of running unconditionally, so nothing loads without consent.
-  document.dispatchEvent(new CustomEvent("webys:consent-changed", { detail: consent }));
-  return consent;
+let choice = readConsent();
+window.webyssBeforeSend = (type, payload) => unexpired(choice) && choice.analytics ? payload : false;
+
+function loadAnalytics() {
+  if (!unexpired(choice) || !choice.analytics) return;
+  if (!["webyss.cz", "www.webyss.cz"].includes(location.hostname)) return;
+  if (document.getElementById("umami-tracker")) return;
+  try {
+    if (localStorage.getItem("umami.disabled")) return;
+  } catch { /* Umami still has to pass the consent check before each send. */ }
+  const tracker = document.createElement("script");
+  tracker.id = "umami-tracker";
+  tracker.src = "https://cloud.umami.is/script.js";
+  tracker.async = true;
+  tracker.dataset.websiteId = "0339814b-e0af-4d9e-b5ec-0728bd22f00a";
+  tracker.dataset.beforeSend = "webyssBeforeSend";
+  tracker.dataset.excludeSearch = "true";
+  tracker.dataset.excludeHash = "true";
+  document.head.append(tracker);
 }
 
-function applyConsentToToggles(consent) {
-  if (!analyticsToggle || !marketingToggle) return;
-  analyticsToggle.checked = Boolean(consent && consent.analytics);
-  marketingToggle.checked = Boolean(consent && consent.marketing);
+function measureBars() {
+  document.documentElement.style.setProperty("--consent-height", consentBar.offsetHeight + "px");
+  document.documentElement.style.setProperty("--header-offset", header.offsetHeight + "px");
 }
 
-function showBanner() {
-  if (cookieBanner) cookieBanner.hidden = false;
+function showConsent(show) {
+  consentBar.hidden = !show;
+  const label = document.getElementById("consent-state");
+  if (unexpired(choice)) {
+    label.textContent = choice.analytics ? "Měření návštěvnosti je povolené." : "Měření návštěvnosti je vypnuté.";
+  } else {
+    label.textContent = "Povolit měření návštěvnosti?";
+  }
+  for (const button of consentBar.querySelectorAll("[data-choice]")) {
+    if (unexpired(choice)) {
+      button.setAttribute("aria-pressed", String((button.dataset.choice === "yes") === choice.analytics));
+    } else {
+      button.removeAttribute("aria-pressed");
+    }
+  }
+  measureBars();
 }
 
-function hideBanner() {
-  if (cookieBanner) cookieBanner.hidden = true;
-}
-
-function openModal() {
-  const consent = readConsent();
-  applyConsentToToggles(consent);
-  if (cookieModalOverlay) cookieModalOverlay.hidden = false;
-}
-
-function closeModal() {
-  if (cookieModalOverlay) cookieModalOverlay.hidden = true;
-}
-
-function loadUmamiAnalytics(consent) {
-  const isProductionHost = ["webyss.cz", "www.webyss.cz"].includes(window.location.hostname);
-  if (!isProductionHost || !consent?.analytics || document.querySelector("script[data-webys-umami-analytics]")) return;
-
-  const script = document.createElement("script");
-  script.defer = true;
-  script.src = "https://cloud.umami.is/script.js";
-  script.dataset.websiteId = "0339814b-e0af-4d9e-b5ec-0728bd22f00a";
-  script.dataset.webysUmamiAnalytics = "true";
-  document.head.appendChild(script);
-}
-
-document.addEventListener("webys:consent-changed", (event) => {
-  loadUmamiAnalytics(event.detail);
+settings.forEach(button => {
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    settingsOpener = button;
+    showConsent(true);
+    const current = consentBar.querySelector('[aria-pressed="true"]');
+    (current || consentBar.querySelector("button")).focus({ preventScroll: true });
+  });
 });
 
-const existingConsent = readConsent();
-if (!existingConsent || existingConsent.version !== CONSENT_VERSION) {
-  showBanner();
+consentBar.querySelectorAll("[data-choice]").forEach(button => {
+  button.addEventListener("click", () => {
+    choice = { version: 2, analytics: button.dataset.choice === "yes", timestamp: new Date().toISOString() };
+    try {
+      localStorage.setItem(consentKey, JSON.stringify(choice));
+    } catch { /* The choice still applies to this page when storage is unavailable. */ }
+    showConsent(false);
+    loadAnalytics();
+    (settingsOpener || document.getElementById("obsah")).focus({ preventScroll: true });
+    settingsOpener = null;
+  });
+});
+
+window.addEventListener("storage", event => {
+  if (event.key === consentKey || event.key === null) {
+    choice = readConsent();
+    showConsent(!choice);
+    loadAnalytics();
+  }
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) {
+    choice = readConsent();
+    showConsent(!choice);
+    loadAnalytics();
+    setMenu(false);
+  }
+});
+showConsent(!choice);
+loadAnalytics();
+if ("ResizeObserver" in window) {
+  const observer = new ResizeObserver(measureBars);
+  observer.observe(header);
+  observer.observe(consentBar);
 } else {
-  document.dispatchEvent(new CustomEvent("webys:consent-changed", { detail: existingConsent }));
+  window.addEventListener("resize", measureBars);
 }
 
-document.getElementById("cookie-accept")?.addEventListener("click", () => {
-  writeConsent(true, true);
-  hideBanner();
+// Tab navigation must clear both the sticky header and the measurement bar.
+document.addEventListener("focusin", event => {
+  const item = event.target;
+  if (header.contains(item) || consentBar.contains(item) || item.matches("main, .skip-link")) return;
+  if (!item.matches("a[href], button, input, textarea, summary, [tabindex]")) return;
+  const rect = item.getBoundingClientRect();
+  const topLimit = header.offsetHeight + 8;
+  const bottomLimit = window.innerHeight - consentBar.offsetHeight - 8;
+  if (rect.top < topLimit || rect.height > bottomLimit - topLimit) {
+    window.scrollBy(0, rect.top - topLimit);
+  } else if (rect.bottom > bottomLimit) {
+    window.scrollBy(0, rect.bottom - bottomLimit);
+  }
 });
 
-document.getElementById("cookie-reject")?.addEventListener("click", () => {
-  writeConsent(false, false);
-  hideBanner();
-});
+function prepareContactForm(form) {
+  const fields = ["jmeno", "email", "zprava"].map(name => form.elements.namedItem(name));
+  const send = form.querySelector('[type="submit"]');
+  const failure = document.getElementById("send-error");
+  const emailLink = document.getElementById("email-fallback");
+  const sent = document.getElementById("sent-message");
+  let sending = false;
 
-document.getElementById("cookie-reject-modal")?.addEventListener("click", () => {
-  writeConsent(false, false);
-  hideBanner();
-  closeModal();
-});
-
-document.getElementById("cookie-settings")?.addEventListener("click", openModal);
-document.getElementById("open-cookie-settings")?.addEventListener("click", openModal);
-
-document.getElementById("cookie-save")?.addEventListener("click", () => {
-  writeConsent(Boolean(analyticsToggle?.checked), Boolean(marketingToggle?.checked));
-  hideBanner();
-  closeModal();
-});
-
-document.getElementById("cookie-modal-close")?.addEventListener("click", closeModal);
-
-cookieModalOverlay?.addEventListener("click", (event) => {
-  if (event.target === cookieModalOverlay) closeModal();
-});
-
-document.getElementById("open-cookie-details")?.addEventListener("click", () => {
-  openModal();
-  document.getElementById("cookie-details-panel")?.setAttribute("open", "");
-  document.getElementById("cookie-details-panel")?.scrollIntoView({ block: "nearest" });
-});
-
-// Contact form -> submits to Formspree so it lands directly in the inbox,
-// no mailto redirect and no page reload. Two basic anti-spam layers:
-// a honeypot field bots tend to fill in, and a cooldown that locks the form
-// right after sending so it can't be resubmitted immediately.
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-const FORM_STATUS_DEFAULT = formStatus ? formStatus.textContent : "";
-const CONTACT_COOLDOWN_MS = 60 * 1000;
-const CONTACT_COOLDOWN_KEY = "webys_last_submit";
-
-function lockContactForm(remainingMs) {
-  if (!contactForm) return;
-  const controls = contactForm.querySelectorAll("input, textarea, button");
-  controls.forEach((el) => { el.disabled = true; });
-
-  let remaining = Math.max(1, Math.ceil(remainingMs / 1000));
-  const tick = () => {
-    if (formStatus) {
-      formStatus.textContent = `Díky! Poptávka je odeslaná, ozvu se co nejdřív. Formulář se odemkne za ${remaining} s.`;
-      formStatus.classList.add("form-note-ok");
-    }
-    remaining -= 1;
-    if (remaining < 0) {
-      clearInterval(timer);
-      controls.forEach((el) => { el.disabled = false; });
-      if (formStatus) {
-        formStatus.textContent = FORM_STATUS_DEFAULT;
-        formStatus.classList.remove("form-note-ok");
-      }
-    }
-  };
-  tick();
-  const timer = setInterval(tick, 1000);
-}
-
-if (contactForm) {
-  // If the page was reloaded shortly after a previous submission, keep it locked.
-  const lastSubmitOnLoad = Number(localStorage.getItem(CONTACT_COOLDOWN_KEY) || 0);
-  const elapsedOnLoad = Date.now() - lastSubmitOnLoad;
-  if (elapsedOnLoad < CONTACT_COOLDOWN_MS) {
-    lockContactForm(CONTACT_COOLDOWN_MS - elapsedOnLoad);
+  function validate(field) {
+    const valid = Boolean(field.value.trim()) && field.validity.valid;
+    document.getElementById(field.name + "-error").hidden = valid;
+    if (valid) field.removeAttribute("aria-invalid");
+    else field.setAttribute("aria-invalid", "true");
+    return valid;
   }
 
-  contactForm.addEventListener("submit", async (event) => {
+  function updateEmailLink() {
+    const body = "Jméno: " + fields[0].value + "\nE-mail: " + fields[1].value + "\n\n" + fields[2].value;
+    const shortened = Array.from(body).slice(0, 1500).join("");
+    document.getElementById("email-length-note").hidden = shortened === body;
+    emailLink.href = "mailto:webyswebys@gmail.com?subject=Popt%C3%A1vka%20webu&body=" + encodeURIComponent(shortened);
+  }
+
+  function confirm(address) {
+    document.getElementById("sent-address").textContent = address;
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus();
+    form.reset();
+  }
+
+  form.addEventListener("input", event => {
+    if (event.target.getAttribute("aria-invalid") === "true") validate(event.target);
+    if (!failure.hidden) updateEmailLink();
+  });
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-
-    const honeypot = contactForm.querySelector('[name="_gotcha"]');
-    if (honeypot && honeypot.value) {
-      // Looks like a bot — pretend it worked without actually sending anything.
-      contactForm.reset();
-      localStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now()));
-      lockContactForm(CONTACT_COOLDOWN_MS);
+    if (sending || form.hidden) return;
+    const invalid = fields.filter(field => !validate(field));
+    if (invalid.length) {
+      invalid[0].focus();
       return;
     }
-
-    const lastSubmit = Number(localStorage.getItem(CONTACT_COOLDOWN_KEY) || 0);
-    const elapsed = Date.now() - lastSubmit;
-    if (elapsed < CONTACT_COOLDOWN_MS) {
-      lockContactForm(CONTACT_COOLDOWN_MS - elapsed);
+    const data = new FormData(form);
+    const address = String(data.get("email")).trim();
+    if (data.get("_gotcha")) {
+      confirm(address);
       return;
     }
-
-    const submitBtn = contactForm.querySelector("button[type=submit]");
-    submitBtn.disabled = true;
-    if (formStatus) {
-      formStatus.textContent = "Odesílám…";
-      formStatus.classList.remove("form-note-error", "form-note-ok");
-    }
-
+    sending = true;
+    failure.hidden = true;
+    send.disabled = true;
+    send.textContent = "Odesílám…";
+    form.setAttribute("aria-busy", "true");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(contactForm.action, {
-        method: "POST",
-        body: new FormData(contactForm),
-        headers: { Accept: "application/json" },
+      const response = await fetch(form.action, {
+        method: "POST", body: data, headers: { Accept: "application/json" }, signal: controller.signal
       });
-
-      if (response.ok) {
-        contactForm.reset();
-        localStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now()));
-        lockContactForm(CONTACT_COOLDOWN_MS);
-      } else {
-        throw new Error("Formspree response not ok");
-      }
+      if (!response.ok) throw new Error("Formspree rejected the submission");
+      confirm(address);
     } catch {
-      submitBtn.disabled = false;
-      if (formStatus) {
-        formStatus.textContent = "Odeslání se nepovedlo. Napište mi prosím přímo na webyswebys@gmail.com.";
-        formStatus.classList.add("form-note-error");
-      }
+      updateEmailLink();
+      failure.hidden = false;
+      failure.focus();
+    } finally {
+      window.clearTimeout(timeout);
+      form.removeAttribute("aria-busy");
+      send.textContent = "Odeslat poptávku";
+      send.disabled = false;
+      sending = false;
     }
   });
+  // Native validation and POST remain available with JavaScript switched off.
+  form.noValidate = true;
 }
 
+const contact = document.getElementById("contact-form");
+if (contact && window.fetch && window.AbortController) prepareContactForm(contact);

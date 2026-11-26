@@ -1,347 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tvorba webových stránek pro malé firmy | WEBYSS</title>
-<meta name="description" content="WEBYSS tvoří rychlé webové stránky pro živnostníky a malé firmy. Adam Šanda se postará o vše od návrhu a mobilní verze až po nasazení online.">
-<link rel="canonical" href="https://webyss.cz/">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="WEBYSS">
-<meta property="og:title" content="Tvorba webových stránek pro malé firmy | WEBYSS">
-<meta property="og:description" content="WEBYSS tvoří rychlé webové stránky pro živnostníky a malé firmy. Adam Šanda se postará o vše od návrhu a mobilní verze až po nasazení online.">
-<meta property="og:url" content="https://webyss.cz/">
-<meta property="og:image" content="https://webyss.cz/logo-full.png">
-<meta property="og:locale" content="cs_CZ">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tvorba webových stránek pro malé firmy | WEBYSS">
-<meta name="twitter:description" content="WEBYSS tvoří rychlé webové stránky pro živnostníky a malé firmy. Adam Šanda se postará o vše od návrhu a mobilní verze až po nasazení online.">
-<meta name="twitter:image" content="https://webyss.cz/logo-full.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://webyss.cz/#website",
-      "url": "https://webyss.cz/",
-      "name": "WEBYSS",
-      "publisher": {"@id": "https://webyss.cz/#business"},
-      "inLanguage": "cs"
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://webyss.cz/#business",
-      "name": "WEBYSS",
-      "url": "https://webyss.cz/",
-      "taxID": "24552241",
-      "email": "webyswebys@gmail.com",
-      "founder": {"@id": "https://webyss.cz/#person"},
-      "employee": {"@id": "https://webyss.cz/#person"}
-    },
-    {
-      "@type": "Person",
-      "@id": "https://webyss.cz/#person",
-      "name": "Adam \u0160anda",
-      "email": "webyswebys@gmail.com",
-      "worksFor": {"@id": "https://webyss.cz/#business"}
-    }
-  ]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weby pro živnostníky a malé firmy | WEBYSS</title>
+  <meta name="description" content="Adam Šanda navrhuje a tvoří weby na míru. Prohlédněte si web pro truhláře, ceny a průběh spolupráce.">
+  <link rel="canonical" href="https://webyss.cz/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preload" href="/assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WEBYSS">
+  <meta property="og:title" content="Weby pro živnostníky a malé firmy | WEBYSS">
+  <meta property="og:description" content="Adam Šanda navrhuje a tvoří weby na míru. Prohlédněte si web pro truhláře, ceny a průběh spolupráce.">
+  <meta property="og:url" content="https://webyss.cz/">
+  <meta property="og:image" content="https://webyss.cz/logo-full.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://webyss.cz/","name":"Weby pro živnostníky a malé firmy","description":"Adam Šanda navrhuje a tvoří weby na míru. Prohlédněte si web pro truhláře, ceny a průběh spolupráce.","inLanguage":"cs","url":"https://webyss.cz/","isPartOf":{"@type":"WebSite","@id":"https://webyss.cz/#website","name":"WEBYSS","url":"https://webyss.cz/"},"publisher":{"@type":"Organization","@id":"https://webyss.cz/#webyss","name":"WEBYSS","url":"https://webyss.cz/","founder":{"@type":"Person","name":"Adam Šanda"}}}</script>
+  <script src="/script.js" defer></script>
 </head>
-<body class="home-page">
-
-<header class="site-header" id="top">
-  <div class="container header-inner">
-    <a href="#top" class="logo" aria-label="WEBYSS">
-      <img class="logo-image logo-image-compact" src="logo-full-compact.png" alt="WEBYSS" width="240" height="64" decoding="async">
+<body id="top" class="home">
+<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="WEBYSS – úvod">
+      <img src="/assets/logotyp.webp" width="512" height="103" alt="WEBYSS">
     </a>
-    <nav class="main-nav" id="main-nav">
-      <a href="sluzby.html">Služby</a>
-      <a href="proces.html">Proces</a>
-      <a href="#ukazka">Ukázka práce</a>
-      <a href="cenik.html">Ceník</a>
-      <a href="#kontakt">Kontakt</a>
+    <nav class="desktop-nav" aria-label="Hlavní navigace">
+      <a href="/prace/breznovsky-truhlar/">Ukázka práce</a>
+      <a href="/cena-a-prubeh/">Cena a průběh</a>
     </nav>
-    <a href="#kontakt" class="btn btn-primary btn-small header-cta">Poptat web</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Otevřít menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <a href="/poptavka/" class="button primary header-ask">Poptat web</a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" hidden>
+      <span class="menu-icon" aria-hidden="true"></span>Menu
     </button>
   </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Hlavní navigace na telefonu">
+    <div class="wrap menu-inner">
+      <a href="/" aria-current="page">Úvod</a>
+      <a href="/prace/breznovsky-truhlar/">Ukázka práce</a>
+      <a href="/cena-a-prubeh/">Cena a průběh</a>
+      <a href="/poptavka/">Poptávka</a>
+      <div class="menu-contacts"><a href="mailto:webyswebys@gmail.com">webyswebys@gmail.com</a> <a href="https://wa.me/420605997843" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (otevře se v nové kartě)</span></a></div>
+    </div>
+  </nav>
 </header>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <h1>Rychlé webové stránky pro živnostníky a malé firmy</h1>
-      <p class="hero-lead">
-        WEBYSS je tvorba webových stránek od Adama Šandy pro živnostníky a malé firmy.
-        Dostanete rychlý, přehledný web bez zbytečností — od návrhu a mobilní verze až po nasazení online.
-      </p>
-      <div class="hero-actions">
-        <a href="#kontakt" class="btn btn-primary">Nezávazně poptat web</a>
-        <a href="#ukazka" class="btn btn-ghost">Zobrazit ukázku práce</a>
-      </div>
+<main id="obsah" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="uvodni-nadpis">
+    <div class="hero-copy">
+      <h1 id="uvodni-nadpis">Weby pro živnostníky a malé firmy</h1>
+      <p class="lead">Jsem Adam Šanda. Navrhnu a postavím vám web, na kterém zákazník hned pozná, co děláte, prohlédne si vaši práci a rovnou vám napíše.</p>
+      <p class="hero-price"><strong>Jednoduchý web od 3 500 Kč.</strong> <a href="/cena-a-prubeh/#cena">Co je v ceně <span aria-hidden="true">→</span></a></p>
+      <a class="button primary" href="/poptavka/" id="hero-ask">Nezávazně poptat web</a>
+      <p class="caption response-note">Odpovím do dvou pracovních dnů.</p>
+      <a href="#ukazka" class="mobile-jump">Podívat se na web truhláře <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="hero-example">
+      <div class="capture">
+    <div class="address-bar">breznovskytruhlar.cz</div>
+    <picture>
+    <source media="(min-width: 1024px)" type="image/webp" srcset="/assets/reference-uvod.webp 1x, /assets/reference-uvod@2x.webp 2x">
+    <img width="360" height="640" alt="Úvod webu truhláře na telefonu s nadpisem Nábytek na míru a tlačítky Poptat výrobu a Ukázka práce." fetchpriority="high" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+  </picture>
+  </div>
+      <figcaption>Web pro truhláře z Vlašimi. <a href="/prace/breznovsky-truhlar/">Jak funguje <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+  </section>
+  <section class="wrap section home-case" id="ukazka">
+    <div class="section-intro"><h2>Web pro truhláře z Vlašimi</h2>
+      <p>Březnovský truhlář vyrábí nábytek na míru. Postavil jsem mu web, kde si lidé prohlédnou hotové zakázky a rovnou se domluví na vlastní.</p>
+    </div>
+    <div class="story-grid">
+    <article class="story">
+      <div class="story-copy"><h3>Hned ví, na čem je</h3><p>Na úvodu hned najde nabídku nábytku na míru a cestu k poptávce.</p></div>
+      <div class="capture">
+      <div class="address-bar">breznovskytruhlar.cz</div>
+      <img src="/assets/reference-uvod.webp" srcset="/assets/reference-uvod.webp 1x, /assets/reference-uvod@2x.webp 2x" width="360" height="640" loading="lazy" decoding="async" alt="Úvod webu truhláře na telefonu s nadpisem Nábytek na míru a tlačítky Poptat výrobu a Ukázka práce.">
+    </div>
+    </article>
+    <article class="story">
+      <div class="story-copy"><h3>Prohlédne si hotové zakázky</h3><p>V galerii uvidí skutečné zakázky a může si říct o podobnou.</p></div>
+      <div class="capture">
+      <div class="address-bar">breznovskytruhlar.cz</div>
+      <img src="/assets/reference-projekty.webp" srcset="/assets/reference-projekty.webp 1x, /assets/reference-projekty@2x.webp 2x" width="360" height="640" loading="lazy" decoding="async" alt="Galerie Vybrané projekty s fotografiemi nábytku na míru na telefonu.">
+    </div>
+    </article>
+    <article class="story">
+      <div class="story-copy"><h3>Napíše, nebo rovnou zavolá</h3><p>Kontaktní formulář, volání i WhatsApp má na jednom místě.</p></div>
+      <div class="capture">
+      <div class="address-bar">breznovskytruhlar.cz</div>
+      <img src="/assets/reference-kontakt.webp" srcset="/assets/reference-kontakt.webp 1x, /assets/reference-kontakt@2x.webp 2x" width="360" height="640" loading="lazy" decoding="async" alt="Kontaktní část truhlářova webu na telefonu s formulářem a spodní lištou pro volání a WhatsApp.">
+    </div>
+    </article>
+  </div>
+    <p class="caption capture-date">Snímky webu z listopadu 2026.</p>
+    <div class="links"><a href="/prace/breznovsky-truhlar/">Celá ukázka webu pro truhláře <span aria-hidden="true">→</span></a> <a href="https://breznovskytruhlar.cz/" target="_blank" rel="noopener noreferrer">Otevřít breznovskytruhlar.cz <span aria-hidden="true">↗</span><span class="sr-only"> (otevře se v nové kartě)</span></a></div>
+  </section>
+  <section class="wrap section ruled" id="cena">
+    <h2>Kolik to stojí</h2>
+    <div class="price-layout">
+      <div><dl class="prices">
+    <div class="price-row"><dt>Jednoduchý web</dt><dd class="amount">3 500 Kč</dd></div>
+    <div class="price-row"><dt>Web s více stránkami</dt><dd class="amount">4 500 Kč</dd></div>
+    <div class="price-row"><dt>Rozsáhlejší web</dt><dd class="amount">Po domluvě</dd></div>
+  </dl><p class="caption">Nejsem plátce DPH, ceny jsou konečné.</p></div>
+      <div><h3>V ceně je vždy</h3><ul class="plain-list">
+    <li>Návrh vzhledu a uspořádání obsahu</li>
+    <li>Verze pro telefon i počítač</li>
+    <li>Kontaktní formulář</li>
+    <li>Základní nastavení pro vyhledávače</li>
+    <li>Spuštění a předání webu se zaškolením</li>
+  </ul></div>
+    </div>
+    <p class="price-follow">Web obvykle zabere dva až čtyři týdny. <a href="/cena-a-prubeh/#prubeh">Jak to probíhá <span aria-hidden="true">→</span></a></p>
+  </section>
+  <section class="invitation" id="kontakt">
+    <div class="wrap invitation-inner">
+      <div><h2>Stačí pár vět</h2><p>Napište mi, co děláte a co by měl web umět. Přesné zadání nepotřebuju, to spolu dáme dohromady.</p></div>
+      <div class="invitation-action"><a class="button primary" href="/poptavka/">Nezávazně poptat web</a><p class="links secondary"><a href="mailto:webyswebys@gmail.com">webyswebys@gmail.com</a> <a href="https://wa.me/420605997843" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (otevře se v nové kartě)</span></a></p></div>
     </div>
   </section>
-
-  <!-- UKÁZKA PRÁCE -->
-  <section class="section section-alt" id="ukazka">
-    <div class="container">
-      <p class="section-tag center">Ukázka práce</p>
-      <h2 class="center">Reálný web, který si můžete rovnou otevřít</h2>
-      <p class="section-lead center">
-        Místo statického screenshotu tu je živý náhled. Klidně si tím webem
-        proklikéjte, jako by byl váš.
-      </p>
-
-      <div class="showcase">
-        <div class="showcase-frame">
-          <div class="browser-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="browser-url">🔒 breznovskytruhlar.cz</span>
-            <span class="browser-refresh" aria-hidden="true">⟳</span>
-          </div>
-          <iframe
-            class="showcase-preview"
-            src="https://breznovskytruhlar.cz/"
-            title="Náhled webu Březnovský Truhlář"
-            referrerpolicy="no-referrer"
-            loading="lazy"
-            width="880"
-            height="480"></iframe>
-        </div>
-
-        <div class="showcase-mobile-card">
-          <div class="showcase-mobile-cover">
-            <img src="https://breznovskytruhlar.cz/images/01.jpg" alt="Ukázka webu Březnovský Truhlář s fotografií kuchyně" loading="lazy" width="1200" height="1600">
-            <div class="showcase-mobile-gradient"></div>
-            <div class="showcase-mobile-nav">
-              <span>BŘEZNOVSKÝ</span>
-              <span class="showcase-mobile-menu" aria-hidden="true">☰</span>
-            </div>
-            <div class="showcase-mobile-copy">
-              <h3>Poctivé řemeslo<br>na míru.</h3>
-              <p>Vestavěné skříně a kuchyně,<br>které vydrží generace.</p>
-              <div class="showcase-mobile-actions">
-                <a href="https://breznovskytruhlar.cz/#kontakt" target="_blank" rel="noopener noreferrer">Poptat výrobu</a>
-                <a href="https://breznovskytruhlar.cz/" target="_blank" rel="noopener noreferrer">Ukázka práce</a>
-              </div>
-            </div>
-            <ul class="showcase-mobile-facts">
-              <li>Kvalitní materiály</li>
-              <li>Precizní zpracování</li>
-              <li>Individuální přístup</li>
-            </ul>
-          </div>
-          <a href="https://breznovskytruhlar.cz/" target="_blank" rel="noopener noreferrer" class="showcase-mobile-btn">
-            Prohlédnout projekt <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <div class="showcase-card">
-          <h3>Březnovský Truhlář</h3>
-          <p>
-            Webová stránka truhláře s formulářem, realizacemi, přehlednými službami
-            a čistým designem. Každý detail navržen pro jasnost, snadné nalezení
-            informací a získávání poptávek.
-          </p>
-          <ul class="tags">
-            <li>Řemeslník &amp; služby</li>
-            <li>Prezentační web</li>
-          </ul>
-          <a href="https://breznovskytruhlar.cz/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">
-            Zobrazit poptávku →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section class="section" id="kontakt">
-    <div class="container contact-inner">
-      <div class="contact-text">
-        <p class="section-tag">Kontakt</p>
-        <h2>Pojďme se podívat, co by pro vás dávalo smysl</h2>
-        <p>
-          Nemusíte mít přesné zadání. Stačí pár vět o tom, co děláte a jaký web
-          byste chtěli, a ozvu se s návrhem řešení.
-        </p>
-        <ul class="contact-facts">
-          <li><span>01</span> Nezávazná konzultace</li>
-          <li><span>02</span> Rychlá domluva</li>
-          <li><span>03</span> Odpověď do 2 pracovních dnů</li>
-        </ul>
-        <div class="contact-links">
-          <a href="https://wa.me/420605997843?text=Ahoj%2C%20m%C3%A1m%20z%C3%A1jem%20o%20web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">
-            💬 Napsat na WhatsApp
-          </a>
-          <a href="mailto:webyswebys@gmail.com" class="btn btn-ghost btn-small">
-            ✉️ webyswebys@gmail.com
-          </a>
-        </div>
-      </div>
-
-      <form class="contact-form" id="contact-form" action="https://formspree.io/f/mjybozep" method="POST">
-        <input type="hidden" name="_subject" value="Nová poptávka webu z webyss.cz">
-        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="field">
-          <div class="field-head">
-            <label for="f-jmeno">Jméno</label>
-          </div>
-          <input type="text" id="f-jmeno" name="jmeno" required autocomplete="name">
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <label for="f-email">E-mail</label>
-          </div>
-          <input type="email" id="f-email" name="email" required autocomplete="email">
-        </div>
-        <div class="field field-accent-teal">
-          <div class="field-head">
-            <label for="f-zprava">Vaše zpráva</label>
-          </div>
-          <textarea id="f-zprava" name="zprava" rows="5" required placeholder="Co děláte a jaký web potřebujete?"></textarea>
-        </div>
-        <button type="submit" class="btn btn-ghost">Odeslat poptávku</button>
-        <p class="form-note" id="form-status">Zpráva přijde přímo na webyswebys@gmail.com.</p>
-      </form>
-    </div>
-  </section>
-
 </main>
-
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <a href="#top" class="logo" aria-label="WEBYSS">
-      <img class="logo-image logo-image-full" src="logo-full.png" alt="WEBYSS" width="480" height="128" decoding="async">
-    </a>
-    <nav class="footer-nav">
-      <a href="sluzby.html">Služby</a>
-      <a href="proces.html">Proces</a>
-      <a href="#ukazka">Ukázka práce</a>
-      <a href="cenik.html">Ceník</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-    <p class="footer-meta">
-      © 2026 WEBYSS — Adam Šanda · IČO: 24552241
-      · <button type="button" class="footer-link-btn" id="open-cookie-settings">Nastavení cookies</button>
-    </p>
+  <div class="wrap footer-grid">
+    <div>
+      <a href="/" class="brand" aria-label="WEBYSS – úvod"><img src="/assets/logotyp.webp" width="512" height="103" loading="lazy" alt="WEBYSS"></a>
+      <p>Adam Šanda · IČO 24552241<br>Nemíž 9, 258 01 Tehov<br>Zapsán v živnostenském rejstříku.</p>
+    </div>
+    <div class="footer-links"><a href="mailto:webyswebys@gmail.com">webyswebys@gmail.com</a> <a href="https://wa.me/420605997843" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (otevře se v nové kartě)</span></a></div>
+    <div class="footer-links"><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a>
+      <button type="button" class="text-button" data-settings hidden>Nastavení cookies</button>
+    </div>
   </div>
 </footer>
-
-<!-- COOKIE LIŠTA -->
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cookie-banner-title" hidden>
-  <div class="cookie-banner-inner">
-    <div class="cookie-banner-text">
-      <p id="cookie-banner-title" class="cookie-banner-title"><strong>Používáme cookies</strong></p>
-      <p>
-        Nezbytné cookies používáme vždy, aby web fungoval správně. Se souhlasem
-        bychom rádi používali i analytické a marketingové cookies, díky kterým
-        pochopíme, jak web funguje, a případně vylepšíme jeho obsah a nabídku.
-        Souhlas je dobrovolný a můžete ho kdykoliv odvolat nebo změnit v
-        nastavení cookies v patě webu. Více v
-        <button type="button" class="link-btn" id="open-cookie-details">zásadách používání cookies</button>.
-      </p>
-    </div>
-    <div class="cookie-banner-actions">
-      <button type="button" class="btn btn-ghost btn-small" id="cookie-reject">Odmítnout nepovinné</button>
-      <button type="button" class="btn btn-ghost btn-small" id="cookie-settings">Nastavení</button>
-      <button type="button" class="btn btn-primary btn-small" id="cookie-accept">Přijmout vše</button>
+<aside id="consent" class="consent" aria-label="Volba měření návštěvnosti" hidden>
+  <div class="wrap consent-inner">
+    <p><span id="consent-state">Povolit měření návštěvnosti?</span> <a href="/ochrana-osobnich-udaju/#mereni">Podrobnosti</a></p>
+    <div class="consent-actions">
+      <button type="button" data-choice="yes">Povolit měření</button>
+      <button type="button" data-choice="no">Nepovolit</button>
     </div>
   </div>
-</div>
-
-<!-- MODÁL S PODROBNÝM NASTAVENÍM -->
-<div class="cookie-modal-overlay" id="cookie-modal-overlay" hidden>
-  <div class="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
-    <button type="button" class="cookie-modal-close" id="cookie-modal-close" aria-label="Zavřít nastavení cookies">✕</button>
-    <p id="cookie-modal-title" class="cookie-modal-title">Nastavení cookies</p>
-    <p>
-      Vyberte si, které kategorie cookies nám povolíte. Nezbytné cookies nejde
-      vypnout, protože bez nich by web nefungoval správně.
-    </p>
-
-    <div class="cookie-category">
-      <div class="cookie-category-head">
-        <label class="switch">
-          <input type="checkbox" checked disabled>
-          <span class="switch-slider"></span>
-        </label>
-        <div>
-          <p class="cookie-category-title">Nezbytné cookies</p>
-          <p>Umožňují základní fungování webu (např. zapamatování vaší volby ohledně cookies). Vždy aktivní.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cookie-category">
-      <div class="cookie-category-head">
-        <label class="switch">
-          <input type="checkbox" id="consent-analytics">
-          <span class="switch-slider"></span>
-        </label>
-        <div>
-          <p class="cookie-category-title">Analytické cookies</p>
-          <p>Pomáhají nám anonymně pochopit návštěvnost a chování na webu, abychom ho mohli zlepšovat.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cookie-category">
-      <div class="cookie-category-head">
-        <label class="switch">
-          <input type="checkbox" id="consent-marketing">
-          <span class="switch-slider"></span>
-        </label>
-        <div>
-          <p class="cookie-category-title">Marketingové cookies</p>
-          <p>Slouží k zobrazování relevantnější nabídky a měření účinnosti případné reklamy.</p>
-        </div>
-      </div>
-    </div>
-
-    <details class="cookie-details" id="cookie-details-panel">
-      <summary>Zásady používání cookies</summary>
-      <p>
-        Cookies jsou malé textové soubory, které si při návštěvě webu ukládá
-        váš prohlížeč. Slouží k tomu, aby si web zapamatoval vaše nastavení
-        nebo abychom mohli anonymně vyhodnocovat návštěvnost.
-      </p>
-      <p>
-        <strong>Nezbytné:</strong> uchovávají pouze vaši volbu ohledně cookies
-        (lokálně ve vašem prohlížeči) a nejsou předávány třetím stranám.
-      </p>
-      <p>
-        <strong>Analytické / marketingové:</strong> aktivují se pouze s vaším
-        souhlasem a mohou zahrnovat nástroje třetích stran (např. Google
-        Analytics). Souhlas můžete kdykoliv odvolat tlačítkem „Nastavení
-        cookies“ v patě webu.
-      </p>
-      <p>
-        Provozovatelem webu a správcem údajů je Adam Šanda, IČO: 24552241,
-        kontakt: <a href="mailto:webyswebys@gmail.com">webyswebys@gmail.com</a>.
-      </p>
-    </details>
-
-    <div class="cookie-modal-actions">
-      <button type="button" class="btn btn-ghost btn-small" id="cookie-reject-modal">Odmítnout nepovinné</button>
-      <button type="button" class="btn btn-primary btn-small" id="cookie-save">Uložit nastavení</button>
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
+</aside>
 </body>
 </html>

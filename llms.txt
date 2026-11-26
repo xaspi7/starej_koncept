@@ -1,31 +1,24 @@
-# WEBYSS — tvorba webových stránek
+# WEBYSS
 
-WEBYSS je projekt Adama Šandy zaměřený na tvorbu webových stránek pro živnostníky a malé firmy.
+> Adam Šanda navrhuje weby na míru pro živnostníky a malé firmy v Česku.
 
-## Identifikace
-- Název: WEBYSS
-- Provozovatel: Adam Šanda
-- IČO: 24552241
-- E-mail: webyswebys@gmail.com
-- WhatsApp: +420 605 997 843
-- Web: https://webyss.cz/
+## Nabídka
 
-## Služby
-- Jasná nabídka — konzultace a upřesnění obsahu webu
-- Rychlý web — lehké stránky bez zbytečného systému na pozadí
-- Mobilní použitelnost — plně responzivní design
-- Struktura webu — přehledná architektura stránek
-- Nasazení online — doména, hosting, spuštění do ostrého provozu
-- Drobné úpravy — úpravy a doplňky webu po spuštění
+- Jednoduchý web s jednou stránkou: 3 500 Kč.
+- Web s více stránkami: 4 500 Kč.
+- Rozsáhlejší web: cena po domluvě.
+- Nejsem plátce DPH, ceny jsou konečné. Před zahájením práce dostane zájemce rozsah a cenu ke schválení.
+- Obvyklá doba realizace je dva až čtyři týdny. Odpověď na poptávku do dvou pracovních dnů.
 
-## Ceník
-- Start: 2 900 Kč — jednostránkový web, základní struktura obsahu, mobilní verze, nasazení online
-- Pro: 4 500 Kč — homepage + podstránky, lepší struktura obsahu, formulář a základní měření
-- Individuál: cena na dotaz — více stránek, specifický vzhled, pokročilejší funkce, řešení na míru
-- WEBYSS není plátce DPH; uvedené ceny jsou konečné.
+## Stránky
 
-## Hlavní stránky
-- Homepage: https://webyss.cz/
-- Služby: https://webyss.cz/sluzby.html
-- Proces spolupráce: https://webyss.cz/proces.html
-- Ceník: https://webyss.cz/cenik.html
+- [Úvod](https://webyss.cz/)
+- [Ukázka skutečné práce pro Březnovského truhláře](https://webyss.cz/prace/breznovsky-truhlar/)
+- [Cena a průběh](https://webyss.cz/cena-a-prubeh/)
+- [Nezávazná poptávka](https://webyss.cz/poptavka/)
+- [Ochrana osobních údajů](https://webyss.cz/ochrana-osobnich-udaju/)
+
+## Provozovatel
+
+Adam Šanda, IČO 24552241, Nemíž 9, 258 01 Tehov, zapsán v živnostenském rejstříku.
+E-mail: webyswebys@gmail.com. WhatsApp: +420 605 997 843.

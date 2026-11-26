@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://webyss.cz/</loc>
-  </url>
-  <url>
-    <loc>https://webyss.cz/sluzby.html</loc>
-  </url>
-  <url>
-    <loc>https://webyss.cz/proces.html</loc>
-  </url>
-  <url>
-    <loc>https://webyss.cz/cenik.html</loc>
-  </url>
+  <url><loc>https://webyss.cz/</loc></url>
+  <url><loc>https://webyss.cz/prace/breznovsky-truhlar/</loc></url>
+  <url><loc>https://webyss.cz/cena-a-prubeh/</loc></url>
+  <url><loc>https://webyss.cz/poptavka/</loc></url>
+  <url><loc>https://webyss.cz/ochrana-osobnich-udaju/</loc></url>
 </urlset>
