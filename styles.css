@@ -100,6 +100,7 @@ main:focus { outline: 0; }
 .mobile-menu, .menu-toggle, .hero .mobile-jump { display: none; }
 
 /* Opening screen and the actual project images. */
+.home .phone-only { display: none; }
 .hero {
   display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 20px;
   align-items: center; padding-block: 54px 0;
@@ -282,6 +283,18 @@ h2 + .prices { margin-top: 26px; }
 }
 @media (max-width: 767px) {
   :root { --gutter: 20px; }
+  .home main { --section-gap: 40px; }
+  .home .phone-only { display: block; }
+  .home .home-detail, .home .hero .mobile-jump { display: none; }
+  .home .home-case { margin-top: var(--section-gap); }
+  .home .case-preview { width: 100%; max-width: 520px; font-weight: 600; }
+  .home .case-preview::before {
+    content: ""; display: block; aspect-ratio: 1366 / 800; margin-bottom: 10px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--wash) url("/assets/reference-desktop.webp") center / cover no-repeat;
+  }
+  .home .price-follow { margin-top: 12px; }
+  .home .price-follow a { display: inline-flex; align-items: center; min-height: 44px; }
   .button:not(.header-ask) { width: 100%; }
   .brand img { width: 108px; }
   .hero-price a { display: block; width: fit-content; }
