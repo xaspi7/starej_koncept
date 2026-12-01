@@ -13,7 +13,7 @@
 ## Stránky
 
 - [Úvod](https://webyss.cz/)
-- [Ukázka skutečné práce pro Březnovského truhláře](https://webyss.cz/prace/breznovsky-truhlar/)
+- [Ukázka skutečné práce pro truhláře](https://webyss.cz/prace/breznovsky-truhlar/)
 - [Cena a průběh](https://webyss.cz/cena-a-prubeh/)
 - [Nezávazná poptávka](https://webyss.cz/poptavka/)
 - [Ochrana osobních údajů](https://webyss.cz/ochrana-osobnich-udaju/)
